@@ -1,14 +1,177 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #fff8ef;
+  --color-cream-deep: #f8ecdc;
+  --color-linen: #f3e4d0;
+  --color-cocoa: #493126;
+  --color-cocoa-soft: #6b5044;
+  --color-cocoa-deep: #2f1f18;
+  --color-strawberry: #d98998;
+  /* darkened from #a6505f so small text passes 4.5:1 on blush (#f6dde1) */
+  --color-strawberry-deep: #8f3f4f;
+  --color-blush: #f6dde1;
+  --color-butter: #f1d58a;
+  --color-butter-soft: #f9ebc4;
+  --color-sage: #a9b89d;
+  --color-sage-deep: #5d6d52;
+  --color-crust: #c58f55;
+
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-bloom: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --cream: #fff8ef;
-  --cocoa: #493126;
-  --strawberry: #d98998;
-  --butter: #f1d58a;
-  --sage: #a9b89d;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  background: var(--cream);
-  color: var(--cocoa);
+  background: var(--color-cream);
+  color: var(--color-cocoa);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper-like tactile grain, generated with an SVG filter (no external asset). */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .19 0 0 0 0 .15 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cocoa);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-butter);
+  color: var(--color-cocoa-deep);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+/* Native dialogs used for the cart drawer and mobile menu */
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(440px, 100vw);
+  max-width: 100vw;
+  border: 0;
+  padding: 0;
+  background: var(--color-cream);
+  color: var(--color-cocoa);
+  transform: translateX(0);
+  transition:
+    transform 0.45s var(--ease-bloom),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+dialog.drawer:not([open]) {
+  transform: translateX(100%);
+}
+@starting-style {
+  dialog.drawer[open] {
+    transform: translateX(100%);
+  }
+}
+dialog.drawer::backdrop {
+  background: rgb(47 31 24 / 0.4);
+  backdrop-filter: blur(3px);
+  transition:
+    opacity 0.45s,
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+  opacity: 1;
+}
+dialog.drawer:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  dialog.drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+dialog.drawer.drawer-left {
+  margin: 0 auto 0 0;
+}
+dialog.drawer.drawer-left:not([open]) {
+  transform: translateX(-100%);
+}
+@starting-style {
+  dialog.drawer.drawer-left[open] {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visually styled range & radio helpers */
+.swatch-input:checked + .swatch {
+  box-shadow:
+    0 0 0 3px var(--color-cream),
+    0 0 0 5px var(--color-cocoa);
+}
+.swatch-input:focus-visible + .swatch {
+  outline: 3px solid var(--color-cocoa);
+  outline-offset: 5px;
+}
+.chip-input:checked + .chip {
+  background: var(--color-cocoa);
+  color: var(--color-cream);
+  border-color: var(--color-cocoa);
+}
+.chip-input:focus-visible + .chip {
+  outline: 3px solid var(--color-cocoa);
+  outline-offset: 3px;
+}
+
+@media print {
+  .no-print,
+  header,
+  footer,
+  dialog {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
 }
