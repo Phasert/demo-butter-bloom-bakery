@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff8ef;
+  --cocoa: #493126;
+  --strawberry: #d98998;
+  --butter: #f1d58a;
+  --sage: #a9b89d;
+}
+
+body {
+  background: var(--cream);
+  color: var(--cocoa);
+}
